@@ -1,0 +1,29 @@
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  application:
+    name: finance-api
+
+  datasource:
+    url: JDBC:postgresql://localhost:5432/financedb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+  jwt:
+    secret: 61c17d98e1cfc157b0ed39adff6c53ce8cdcfb92d6c826f8f885e277c4d0165db3e99287e062ad7d5def7d2917c4a89e0f8bd4cb445614292179ea4d506df786
+    expiracao: 86400000 # 24 horas em milissegundos
