@@ -1,15 +1,16 @@
 package com.finance.financeapi.repository;
 
-import com.finance.financeapi.domain.entity.Transferencia;
+import com.finance.financeapi.domain.entity.Conta;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface ContaRepository extends JpaRepository<Transferencia, UUID> {
+public interface ContaRepository extends JpaRepository<Conta, UUID> {
 
-    List<Transferencia> findByContaOrigemId(UUID contaOrigem);
-    List<Transferencia> findByContaDestinoId(UUID contaDestino);
+    Optional<Conta> findByNumeroConta(String numeroConta);
+    Optional<Conta> findByUsuarioId(UUID usuarioId);
+    boolean existsByNumeroConta(String numeroConta);
 }
